@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SPM Database — Internal Data Platform — Logan Manuola</title>
-  <meta name="description" content="An internal data platform built from scratch to unify claims and inventory tracking from legacy and modern sources into one auto-refreshing dataset." />
+  <meta name="description" content="SPM Database: an internal data platform built for Sports Paradise that unifies claims and inventory tracking from six live sources into one auto-refreshing dataset." />
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=4" />
+  <link rel="stylesheet" href="../styles.css?v=5" />
 </head>
 <body class="project">
   <div class="bg-decor" aria-hidden="true"></div>
@@ -53,9 +53,8 @@
     <div class="callout reveal">
       <p>
         <strong>About this write-up.</strong> SPM Database is an internal production tool I built
-        for my current employer. To respect proprietary business data, this page describes the
-        system's architecture and impact in general terms — specific vendor names, customer names,
-        and exact figures are intentionally omitted or rounded.
+        for <strong>Sports Paradise</strong>. To respect proprietary business data, customer names
+        and exact dollar figures are intentionally omitted or rounded on this page.
       </p>
     </div>
 
@@ -70,15 +69,15 @@
         <span class="kpi-label">Departments using it daily</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-num">4</span>
-        <span class="kpi-label">Live data sources unified (+1 planned)</span>
+        <span class="kpi-num">6</span>
+        <span class="kpi-label">Live data sources unified</span>
       </div>
     </div>
 
     <h2>Overview</h2>
     <p>
-      SPM Database is an internal data platform I designed and built from scratch to replace a
-      manual, spreadsheet-based process for tracking claims and inventory replacements. Instead of
+      SPM Database is an internal data platform I designed and built from scratch at Sports Paradise
+      to replace a manual, spreadsheet-based process for tracking claims and inventory replacements. Instead of
       hunting across spreadsheets, email threads, and a legacy desktop database, the team now works
       from a single application that pulls every relevant source together and keeps itself current
       automatically.
@@ -111,8 +110,8 @@
     </p>
 
     <figure class="arch-wrap reveal">
-      <svg class="arch-diagram" viewBox="0 0 920 470" role="img"
-           aria-label="Architecture diagram: five data sources feed a Python and Streamlit pipeline that auto-refreshes every three hours and serves multiple departments.">
+      <svg class="arch-diagram" viewBox="0 0 940 480" role="img"
+           aria-label="Architecture diagram: six data sources feed a Python and Streamlit pipeline that auto-refreshes every three hours and serves multiple departments.">
         <defs>
           <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5"
                   markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -121,89 +120,100 @@
         </defs>
 
         <!-- Column headers -->
-        <text x="130" y="34" class="arch-head" text-anchor="middle">DATA SOURCES</text>
-        <text x="470" y="34" class="arch-head" text-anchor="middle">PIPELINE</text>
-        <text x="790" y="34" class="arch-head" text-anchor="middle">USED BY</text>
+        <text x="129" y="30" class="arch-head" text-anchor="middle">DATA SOURCES</text>
+        <text x="475" y="30" class="arch-head" text-anchor="middle">PIPELINE</text>
+        <text x="805" y="30" class="arch-head" text-anchor="middle">USED BY</text>
 
-        <!-- Source boxes -->
+        <!-- Source boxes (6) -->
         <g>
-          <rect x="30" y="60" width="200" height="56" rx="12" class="arch-box" />
-          <text x="48" y="84" class="arch-label">FileMaker Pro</text>
-          <text x="48" y="103" class="arch-sub">legacy “Price-it” · no API</text>
+          <rect x="24" y="54" width="210" height="52" rx="12" class="arch-box" />
+          <text x="42" y="80" class="arch-label">Price-it</text>
+          <text x="42" y="97" class="arch-sub">legacy FileMaker · no API</text>
         </g>
         <g>
-          <rect x="30" y="132" width="200" height="56" rx="12" class="arch-box" />
-          <text x="48" y="156" class="arch-label">Monday.com</text>
-          <text x="48" y="175" class="arch-sub">work-order board</text>
+          <rect x="24" y="120" width="210" height="52" rx="12" class="arch-box" />
+          <text x="42" y="146" class="arch-label">Outlook email scan</text>
+          <text x="42" y="163" class="arch-sub">work-orders + invoices@</text>
         </g>
         <g>
-          <rect x="30" y="204" width="200" height="56" rx="12" class="arch-box" />
-          <text x="48" y="228" class="arch-label">Email inboxes</text>
-          <text x="48" y="247" class="arch-sub">claims &amp; invoices</text>
+          <rect x="24" y="186" width="210" height="52" rx="12" class="arch-box" />
+          <text x="42" y="212" class="arch-label">QuickBooks</text>
+          <text x="42" y="229" class="arch-sub">accounting data</text>
         </g>
         <g>
-          <rect x="30" y="276" width="200" height="56" rx="12" class="arch-box" />
-          <text x="48" y="300" class="arch-label">Vendor portal CSV</text>
-          <text x="48" y="319" class="arch-sub">via Power Automate</text>
+          <rect x="24" y="252" width="210" height="52" rx="12" class="arch-box" />
+          <text x="42" y="278" class="arch-label">Chipply</text>
+          <text x="42" y="295" class="arch-sub">item-level order data</text>
         </g>
         <g>
-          <rect x="30" y="348" width="200" height="56" rx="12" class="arch-box arch-box-planned" />
-          <text x="48" y="372" class="arch-label">Order JSON export</text>
-          <text x="48" y="391" class="arch-sub arch-sub-accent">Planned · item-level data</text>
+          <rect x="24" y="318" width="210" height="52" rx="12" class="arch-box" />
+          <text x="42" y="344" class="arch-label">Monday.com</text>
+          <text x="42" y="361" class="arch-sub">work-order board</text>
+        </g>
+        <g>
+          <rect x="24" y="384" width="210" height="52" rx="12" class="arch-box" />
+          <text x="42" y="410" class="arch-label">Sports Inc CSV</text>
+          <text x="42" y="427" class="arch-sub">vendor claims data</text>
         </g>
 
         <!-- Arrows: sources -> pipeline (converge to left-mid of pipeline) -->
-        <line x1="230" y1="88"  x2="378" y2="230" class="arch-arrow" marker-end="url(#arch-arrow)" />
-        <line x1="230" y1="160" x2="378" y2="230" class="arch-arrow" marker-end="url(#arch-arrow)" />
-        <line x1="230" y1="232" x2="378" y2="230" class="arch-arrow" marker-end="url(#arch-arrow)" />
-        <line x1="230" y1="304" x2="378" y2="230" class="arch-arrow" marker-end="url(#arch-arrow)" />
-        <line x1="230" y1="376" x2="378" y2="230" class="arch-arrow arch-arrow-planned" marker-end="url(#arch-arrow)" />
+        <line x1="234" y1="80"  x2="388" y2="247" class="arch-arrow" marker-end="url(#arch-arrow)" />
+        <line x1="234" y1="146" x2="388" y2="247" class="arch-arrow" marker-end="url(#arch-arrow)" />
+        <line x1="234" y1="212" x2="388" y2="247" class="arch-arrow" marker-end="url(#arch-arrow)" />
+        <line x1="234" y1="278" x2="388" y2="247" class="arch-arrow" marker-end="url(#arch-arrow)" />
+        <line x1="234" y1="344" x2="388" y2="247" class="arch-arrow" marker-end="url(#arch-arrow)" />
+        <line x1="234" y1="410" x2="388" y2="247" class="arch-arrow" marker-end="url(#arch-arrow)" />
 
         <!-- Pipeline box -->
-        <rect x="380" y="150" width="180" height="160" rx="16" class="arch-box arch-box-accent" />
-        <text x="470" y="206" class="arch-label" text-anchor="middle">Python + Streamlit</text>
-        <text x="470" y="232" class="arch-sub" text-anchor="middle">Unified dataset</text>
-        <text x="470" y="262" class="arch-sub arch-sub-accent" text-anchor="middle">Auto-refresh every 3h</text>
+        <rect x="390" y="165" width="170" height="165" rx="16" class="arch-box arch-box-accent" />
+        <text x="475" y="221" class="arch-label" text-anchor="middle">Python + Streamlit</text>
+        <text x="475" y="247" class="arch-sub" text-anchor="middle">Unified dataset</text>
+        <text x="475" y="275" class="arch-sub arch-sub-accent" text-anchor="middle">Auto-refresh every 3h</text>
 
         <!-- Arrow: pipeline -> consumers -->
-        <line x1="560" y1="230" x2="688" y2="230" class="arch-arrow" marker-end="url(#arch-arrow)" />
+        <line x1="560" y1="247" x2="698" y2="247" class="arch-arrow" marker-end="url(#arch-arrow)" />
 
         <!-- Consumers box -->
-        <rect x="690" y="150" width="200" height="160" rx="16" class="arch-box" />
-        <text x="790" y="196" class="arch-label" text-anchor="middle">Departments</text>
-        <text x="790" y="222" class="arch-sub" text-anchor="middle">Billing · Purchasing</text>
-        <text x="790" y="244" class="arch-sub" text-anchor="middle">Warehouse · Management</text>
-        <text x="790" y="276" class="arch-sub arch-sub-accent" text-anchor="middle">Remote network access</text>
+        <rect x="700" y="165" width="210" height="165" rx="16" class="arch-box" />
+        <text x="805" y="213" class="arch-label" text-anchor="middle">Departments</text>
+        <text x="805" y="239" class="arch-sub" text-anchor="middle">Billing · Purchasing</text>
+        <text x="805" y="261" class="arch-sub" text-anchor="middle">Warehouse · Management</text>
+        <text x="805" y="289" class="arch-sub arch-sub-accent" text-anchor="middle">Remote network access</text>
       </svg>
       <figcaption>
-        Data flow: five sources (one planned) are ingested and unified by a Python/Streamlit
-        pipeline that refreshes automatically every three hours and serves non-technical users
-        across departments over the network.
+        Data flow: six live sources are ingested and unified by a Python/Streamlit pipeline that
+        refreshes automatically every three hours and serves non-technical users across departments
+        over the network.
       </figcaption>
     </figure>
 
     <h3>Sources feeding the pipeline</h3>
     <ul>
       <li>
-        <strong>Legacy FileMaker Pro (Price-it).</strong> Inventory data that had no API was pulled
-        into the platform so it could finally be queried alongside everything else.
+        <strong>Price-it (legacy FileMaker Pro).</strong> The inventory system had no API, so its
+        data is pulled into the platform to be queried alongside everything else.
+      </li>
+      <li>
+        <strong>Outlook email scanning.</strong> The work-orders folder and the
+        <strong>invoices@</strong> mailbox are scanned to extract claim and invoice data that
+        previously lived only in message threads.
+      </li>
+      <li>
+        <strong>QuickBooks.</strong> Accounting data is pulled in and unified with claims and
+        inventory in the same dataset.
+      </li>
+      <li>
+        <strong>Chipply.</strong> An item-level order data export — covering order data across
+        thousands of stores — is ingested for order-level detail.
       </li>
       <li>
         <strong>Monday.com work-order board.</strong> Ingested so job lookups cover every active
         job rather than a manually maintained subset.
       </li>
       <li>
-        <strong>Email inboxes.</strong> Multiple inboxes are parsed to extract claim and invoice
-        data that previously lived only in message threads.
-      </li>
-      <li>
-        <strong>Vendor portal CSV.</strong> A recurring export is imported automatically on a
-        schedule via <strong>Power Automate</strong>, removing a manual download-and-upload step.
-      </li>
-      <li>
-        <strong>Order JSON export <span class="pill-inline">Planned</span>.</strong> A JSON data
-        export from a separate order-management platform — covering item-level order data across
-        thousands of stores — is planned as the next source to fold into the unified dataset.
+        <strong>Sports Inc vendor CSV.</strong> A recurring claims-data export is imported
+        automatically on a schedule via <strong>Power Automate</strong>, removing a manual
+        download-and-upload step.
       </li>
     </ul>
     <p>
@@ -216,7 +226,7 @@
     <ul>
       <li><strong>Python</strong> — ingestion, parsing, and the data-unification layer.</li>
       <li><strong>Streamlit</strong> — the interactive application layer coworkers actually use.</li>
-      <li><strong>Power Automate</strong> — scheduled import of the recurring vendor CSV export.</li>
+      <li><strong>Power Automate</strong> — scheduled import of the recurring Sports Inc vendor CSV export.</li>
     </ul>
     <p>
       The project follows a standard engineering workflow rather than editing a live app in place:

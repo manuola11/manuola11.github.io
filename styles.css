@@ -1087,21 +1087,6 @@ main {
 }
 .project .kpi-label { color: var(--text-dim); font-size: 0.9rem; }
 
-/* Inline "Planned" pill used in body copy */
-.pill-inline {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(110, 231, 183, 0.1);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  vertical-align: middle;
-}
-
 /* ---------- Homepage skill filter ---------- */
 .home .filter-bar {
   display: flex;
@@ -1163,11 +1148,6 @@ main {
   fill: rgba(110, 231, 183, 0.08);
   stroke: var(--accent);
 }
-.arch-diagram .arch-box-planned {
-  stroke: var(--accent);
-  stroke-dasharray: 6 5;
-  fill: rgba(110, 231, 183, 0.04);
-}
 .arch-diagram .arch-label {
   font-family: "Inter", sans-serif;
   font-size: 14px;
@@ -1186,5 +1166,4 @@ main {
   fill: none;
   opacity: 0.85;
 }
-.arch-diagram .arch-arrow-planned { stroke-dasharray: 6 5; opacity: 0.65; }
 .arch-diagram .arch-arrowhead { fill: var(--accent); }
