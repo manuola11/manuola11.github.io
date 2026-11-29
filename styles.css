@@ -622,8 +622,12 @@ main {
 
 /* ---------- Project cards ---------- */
 .home .project-grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .home .project-grid.two { grid-template-columns: 1fr 1fr; }
+  .home .project-grid.three { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .home .project-grid.three { grid-template-columns: repeat(3, 1fr); }
 }
 
 .home .project-card {
@@ -986,3 +990,201 @@ main {
   .project .figure:hover img,
   .project .contact-link:hover { transform: none; }
 }
+
+/* ============================================================
+   SITE-WIDE ADDITIONS
+   Theme toggle, light theme, project-page KPI panel, homepage
+   skill filter, project-card tag pills, SPM architecture diagram.
+   ============================================================ */
+
+/* ---------- Theme toggle (header, all pages) ---------- */
+.nav-links { margin-left: auto; }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-left: 1.1rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  color: var(--text-dim);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-moon { display: none; }
+.theme-toggle .icon-sun { display: inline-flex; }
+[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
+
+/* ---------- Light theme ---------- */
+[data-theme="light"] {
+  --bg: #f6f8fa;
+  --bg-elev: #ffffff;
+  --border: #e2e6eb;
+  --text: #1a1f26;
+  --text-dim: #566070;
+  --accent: #0d9488;
+  --accent-dim: #0f766e;
+  --link: #2563eb;
+}
+/* Fix elements that assume a dark background */
+[data-theme="light"] .home .site-header,
+[data-theme="light"] .project .site-header {
+  background: rgba(246, 248, 250, 0.8);
+}
+[data-theme="light"] .home .badge,
+[data-theme="light"] .home .pill,
+[data-theme="light"] .home .kpi-card,
+[data-theme="light"] .home .connect-card,
+[data-theme="light"] .project .card-tags .pill {
+  background: rgba(0, 0, 0, 0.03);
+}
+[data-theme="light"] .home .hero h1,
+[data-theme="light"] .project .project-page h1 {
+  background: linear-gradient(180deg, #0f172a, #475569);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .home .featured,
+[data-theme="light"] .home .connect,
+[data-theme="light"] .home .about-card {
+  background: linear-gradient(180deg, #ffffff, #eef2f6);
+}
+[data-theme="light"] .home .btn-primary { color: #052e26; }
+
+/* ---------- Project-page KPI panel (SPM) ---------- */
+.project .kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 2.25rem;
+}
+@media (max-width: 560px) {
+  .project .kpi-row { grid-template-columns: 1fr; }
+}
+.project .kpi-card {
+  padding: 1.3rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg-elev);
+}
+.project .kpi-num {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+.project .kpi-label { color: var(--text-dim); font-size: 0.9rem; }
+
+/* Inline "Planned" pill used in body copy */
+.pill-inline {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(110, 231, 183, 0.1);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  vertical-align: middle;
+}
+
+/* ---------- Homepage skill filter ---------- */
+.home .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.6rem;
+}
+.home .filter-chip {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+[data-theme="light"] .home .filter-chip { background: rgba(0, 0, 0, 0.03); }
+.home .filter-chip:hover { border-color: var(--accent); color: var(--text); }
+.home .filter-chip.is-active {
+  background: rgba(110, 231, 183, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Project-card tag pills + filter hide */
+.home .card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+.home .project-card.is-hidden { display: none; }
+
+/* ---------- SPM architecture diagram ---------- */
+.project .arch-wrap { margin: 1.25rem 0 2rem; }
+.project .arch-wrap .arch-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.arch-diagram .arch-head {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  fill: var(--accent);
+}
+.arch-diagram .arch-box {
+  fill: var(--bg-elev);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.arch-diagram .arch-box-accent {
+  fill: rgba(110, 231, 183, 0.08);
+  stroke: var(--accent);
+}
+.arch-diagram .arch-box-planned {
+  stroke: var(--accent);
+  stroke-dasharray: 6 5;
+  fill: rgba(110, 231, 183, 0.04);
+}
+.arch-diagram .arch-label {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--text);
+}
+.arch-diagram .arch-sub {
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  fill: var(--text-dim);
+}
+.arch-diagram .arch-sub-accent { fill: var(--accent); }
+.arch-diagram .arch-arrow {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  fill: none;
+  opacity: 0.85;
+}
+.arch-diagram .arch-arrow-planned { stroke-dasharray: 6 5; opacity: 0.65; }
+.arch-diagram .arch-arrowhead { fill: var(--accent); }

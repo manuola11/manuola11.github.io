@@ -22,3 +22,58 @@ if (revealEls.length && "IntersectionObserver" in window && !prefersReducedMotio
   // Fallback: show everything if IO is unavailable or motion is reduced
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }
+
+// Dark/light theme toggle (persisted in localStorage; applied early in <head>)
+(function () {
+  const root = document.documentElement;
+  const toggle = document.getElementById("themeToggle");
+  if (!toggle) return;
+
+  const syncPressed = () =>
+    toggle.setAttribute(
+      "aria-pressed",
+      root.getAttribute("data-theme") === "light" ? "true" : "false"
+    );
+  syncPressed();
+
+  toggle.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      /* storage unavailable — theme still applies for this session */
+    }
+    syncPressed();
+  });
+})();
+
+// Homepage skill filter: show/hide project cards by tag
+(function () {
+  const grid = document.getElementById("projectGrid");
+  const bar = document.getElementById("filterBar");
+  if (!grid || !bar) return;
+
+  const chips = bar.querySelectorAll(".filter-chip");
+  const cards = grid.querySelectorAll("[data-tags]");
+
+  bar.addEventListener("click", (e) => {
+    const chip = e.target.closest(".filter-chip");
+    if (!chip) return;
+
+    const filter = chip.dataset.filter;
+    chips.forEach((c) => {
+      const active = c === chip;
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    cards.forEach((card) => {
+      const tags = (card.dataset.tags || "")
+        .split(",")
+        .map((t) => t.trim());
+      const show = filter === "all" || tags.includes(filter);
+      card.classList.toggle("is-hidden", !show);
+    });
+  });
+})();
