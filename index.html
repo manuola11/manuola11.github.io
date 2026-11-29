@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body class="home">
   <div class="bg-decor" aria-hidden="true"></div>
@@ -46,16 +46,17 @@
           <a class="status-pill" href="#contact"><span class="dot"></span> Open to data analyst opportunities</a>
           <h1>Data Analytics &amp; Business Intelligence</h1>
           <p class="lede">
-            I use SQL (PostgreSQL), Power BI, Excel and Python to transform raw data into
-            dashboards and analytical studies that drive actionable insights.
+            I use SQL, Python, Power BI and Excel to transform raw data into dashboards and
+            analytical studies, with dbt and Terraform for the data modeling and infrastructure
+            underneath.
           </p>
           <div class="badges">
-            <span class="badge">SQL</span>
-            <span class="badge">PostgreSQL</span>
-            <span class="badge">Power BI</span>
+            <span class="badge">dbt</span>
             <span class="badge">Excel</span>
+            <span class="badge">Power BI</span>
             <span class="badge">Python</span>
-            <span class="badge">DAX</span>
+            <span class="badge">SQL</span>
+            <span class="badge">Terraform</span>
           </div>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#projects">View projects</a>
@@ -80,40 +81,11 @@
       </div>
     </section>
 
-    <!-- FEATURED PROJECT -->
+    <!-- PROJECTS -->
     <section id="projects" class="section reveal">
       <div class="section-head">
-        <span class="eyebrow">Featured project</span>
-      </div>
-
-      <a class="featured" href="projects/greenscapes.html" aria-label="Open the Greenscapes project">
-        <div class="featured-info">
-          <p class="tag">Power BI · SQL · DAX · 3 dashboards</p>
-          <h3>Greenscapes — End-to-End Power BI Project</h3>
-          <p>
-            Client concentration, service-line optimization, and profitability analysis
-            for a landscaping company. Dashboard screenshots plus the downloadable .pbix.
-          </p>
-          <div class="badges">
-            <span class="badge">Power BI</span>
-            <span class="badge">SQL</span>
-            <span class="badge">DAX</span>
-          </div>
-          <span class="featured-link">View project →</span>
-        </div>
-
-        <div class="featured-preview">
-          <img src="assets/images/Crew-Productivity-Dashboard.png"
-               alt="Greenscapes Power BI dashboard preview" loading="lazy" />
-        </div>
-      </a>
-    </section>
-
-    <!-- OTHER PROJECTS -->
-    <section class="section reveal">
-      <div class="section-head">
-        <span class="eyebrow">More work</span>
-        <h2 class="section-title">Other projects</h2>
+        <span class="eyebrow">My work</span>
+        <h2 class="section-title">Projects</h2>
       </div>
 
       <div class="filter-bar" id="filterBar" role="group" aria-label="Filter projects by skill">
@@ -122,9 +94,10 @@
         <button class="filter-chip" type="button" data-filter="SQL" aria-pressed="false">SQL</button>
         <button class="filter-chip" type="button" data-filter="Automation" aria-pressed="false">Automation</button>
         <button class="filter-chip" type="button" data-filter="Baseball Analytics" aria-pressed="false">Baseball Analytics</button>
+        <button class="filter-chip" type="button" data-filter="Power BI" aria-pressed="false">Power BI</button>
       </div>
 
-      <div class="project-grid three" id="projectGrid">
+      <div class="project-grid two" id="projectGrid">
         <a class="project-card" href="projects/spm-database.html" data-tags="Python, Automation, SQL">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -137,14 +110,37 @@
           <p class="tag">Python · Streamlit · Power Automate · Internal platform</p>
           <h3>SPM Database — Internal Data Platform</h3>
           <p>
-            A platform I built at Sports Paradise that unifies claims and inventory tracking across
-            six live data sources — Price-it, Outlook email, QuickBooks, Chipply, Monday.com, and a
-            Sports Inc vendor feed — into one auto-refreshing dataset used daily across departments.
+            An internal data platform I built at Sports Paradise that unifies six live systems into
+            one auto-refreshing dataset the team works from every day.
           </p>
           <div class="card-tags" aria-hidden="true">
             <span class="pill">Python</span>
             <span class="pill">Automation</span>
             <span class="pill">SQL</span>
+          </div>
+          <span class="card-link">View project →</span>
+        </a>
+
+        <a class="project-card" href="projects/greenscapes.html" data-tags="Power BI, SQL">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <rect x="7" y="12" width="3" height="5" />
+              <rect x="12" y="8" width="3" height="9" />
+              <rect x="17" y="5" width="3" height="12" />
+            </svg>
+          </span>
+          <p class="tag">Power BI · SQL · DAX · 3 dashboards</p>
+          <h3>Greenscapes — End-to-End Power BI Project</h3>
+          <p>
+            Three Power BI dashboards over a PostgreSQL dataset, digging into what drives revenue,
+            profitability, and labor efficiency for a landscaping company.
+          </p>
+          <div class="card-tags" aria-hidden="true">
+            <span class="pill">Power BI</span>
+            <span class="pill">SQL</span>
+            <span class="pill">DAX</span>
           </div>
           <span class="card-link">View project →</span>
         </a>
@@ -160,10 +156,11 @@
           <p class="tag">Excel · Baseball analytics · OLS regression</p>
           <h3>Does Humidity Affect Offensive Performance in MLB?</h3>
           <p>
-            An OLS regression study of whether ballpark humidity moves team wOBA across
-            all 30 MLB teams, 2021–24. Full paper, workbook, and results.
+            An OLS regression study of whether ballpark humidity moves team wOBA across all 30 MLB
+            teams, 2021–24. Full paper, workbook, and results.
           </p>
           <div class="card-tags" aria-hidden="true">
+            <span class="pill">Excel</span>
             <span class="pill">Baseball Analytics</span>
           </div>
           <span class="card-link">View project →</span>
@@ -180,8 +177,8 @@
           <p class="tag">In progress · Python · React · Statcast data</p>
           <h3>MLB Pitch Analytics Platform</h3>
           <p>
-            A Statcast pitch-analytics platform surfacing whiff rates, two-pitch sequences,
-            and pitcher–batter matchup edges. An equal collaboration with a teammate.
+            A Statcast pitch-analytics platform surfacing whiff rates, two-pitch sequences, and
+            pitcher–batter matchup edges. An equal collaboration with a teammate.
           </p>
           <div class="card-tags" aria-hidden="true">
             <span class="pill">Python</span>
@@ -303,16 +300,14 @@
 
       <div class="about-card">
         <p>
-          I'm a data analyst with a passion for transforming raw data into meaningful insights.
-          With a background in economics from Rowan University, I combine statistical analysis,
-          SQL, Power BI, Excel, and Python to build end-to-end analytics projects that solve
-          practical business problems and explore questions in sports analytics.
+          I'm a data analyst with an economics background from Rowan University. I use statistical
+          analysis, SQL, Power BI, Excel, and Python to build analytics projects end to end — some
+          solving everyday business problems, others chasing questions in sports analytics.
         </p>
         <p>
-          My portfolio includes business intelligence dashboards built from PostgreSQL databases,
-          as well as independent MLB research using regression analysis and pitch-level data.
-          Whether I'm analyzing company performance or baseball trends, I enjoy using data to
-          uncover patterns and communicate insights that support better decisions.
+          That ranges from BI dashboards built on PostgreSQL to independent MLB research using
+          regression and pitch-level data. Company numbers or baseball, the part I like is finding
+          the pattern and explaining what it means.
         </p>
       </div>
     </section>

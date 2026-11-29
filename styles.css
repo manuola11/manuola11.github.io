@@ -1072,11 +1072,25 @@ main {
   .project .kpi-row { grid-template-columns: 1fr; }
 }
 .project .kpi-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: 1.3rem 1.4rem;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--bg-elev);
 }
+.project .kpi-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  background: rgba(110, 231, 183, 0.08);
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+.project .kpi-ico svg { width: 20px; height: 20px; }
 .project .kpi-num {
   display: block;
   font-size: 1.9rem;
@@ -1086,6 +1100,13 @@ main {
   margin-bottom: 0.35rem;
 }
 .project .kpi-label { color: var(--text-dim); font-size: 0.9rem; }
+
+/* App-screenshot caption (SPM) */
+.project .dashboard-shot figcaption {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
 
 /* ---------- Homepage skill filter ---------- */
 .home .filter-bar {
