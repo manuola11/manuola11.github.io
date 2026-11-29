@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Greenscapes — End-to-End Power BI Project — Logan Manuola</title>
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=3" />
 </head>
-<body>
+<body class="project">
+  <div class="bg-decor" aria-hidden="true"></div>
+
   <header class="site-header">
     <nav class="nav">
       <a href="../index.html" class="brand">Logan Manuola</a>
@@ -31,7 +36,7 @@
     <h1>Greenscapes — End-to-End Power BI Project</h1>
     <p class="project-meta">Power BI · 52 job IDs · 3 dashboards</p>
 
-    <div class="callout">
+    <div class="callout reveal">
       <p>
         <strong>Viewing these dashboards.</strong> These were built in Power BI Desktop.
         A live interactive embed isn't available here because my Microsoft account is a
@@ -56,7 +61,7 @@
       Compares profitability across service lines to identify which offerings drive
       margin versus volume.
     </p>
-    <figure class="dashboard-shot">
+    <figure class="dashboard-shot reveal">
       <img src="../assets/images/Service-Line-Optimization-Dashboard.png"
            alt="Greenscapes Dashboard 1 — Service-Line Optimization" loading="lazy" />
     </figure>
@@ -71,7 +76,7 @@
       Examines whether crew size and supervision affect job profitability and labor
       efficiency.
     </p>
-    <figure class="dashboard-shot">
+    <figure class="dashboard-shot reveal">
       <img src="../assets/images/Crew-Productivity-Dashboard.png"
            alt="Greenscapes Dashboard 2 — Crew Productivity" loading="lazy" />
     </figure>
@@ -87,7 +92,7 @@
       Analyzes how Greenscapes' revenue is distributed across clients to identify risks
       of dependency.
     </p>
-    <figure class="dashboard-shot">
+    <figure class="dashboard-shot reveal">
       <img src="../assets/images/Client-Concentration-Dashboard.png"
            alt="Greenscapes Dashboard 3 — Client Concentration" loading="lazy" />
     </figure>
@@ -98,5 +103,7 @@
       customer loyalty as a strong driver of revenue.
     </p>
   </main>
+
+  <script src="../script.js"></script>
 </body>
 </html>

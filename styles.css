@@ -132,26 +132,6 @@ main {
   letter-spacing: 0.05em;
 }
 
-.skill-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.5rem;
-  grid-template-columns: 1fr;
-}
-@media (min-width: 720px) {
-  .skill-list { grid-template-columns: 1fr 1fr; }
-}
-.skill-list li {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.65rem 0.9rem;
-  color: var(--text-dim);
-  font-size: 0.95rem;
-}
-
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 1.25rem;
@@ -729,17 +709,6 @@ main {
   cursor: default;
 }
 
-/* ---------- Contact ---------- */
-.home .contact-card {
-  padding: 2.5rem 2rem;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  background: linear-gradient(180deg, var(--bg-elev), rgba(23, 27, 33, 0.5));
-  text-align: center;
-}
-.home .contact-card .contact-links { justify-content: center; }
-.home .contact-link { border-radius: 12px; padding: 0.72rem 1.15rem; }
-
 /* ---------- About ---------- */
 .home .about-card {
   padding: 2.1rem 2.3rem;
@@ -909,4 +878,111 @@ main {
   .home .featured:hover,
   .home .connect-card:hover { transform: none; }
   .home .featured:hover .featured-preview img { transform: none; }
+}
+
+/* ============================================================
+   PROJECT PAGES REDESIGN  (scoped to body.project)
+   Brings the project detail pages up to the homepage visual
+   language: Inter font, mint/emerald accent, larger radii,
+   soft shadows, hover lift, and scroll-reveal. The unprefixed
+   project-page rules above remain as the baseline; these layer
+   the new look on top. Page content/structure is unchanged.
+   ============================================================ */
+
+.project {
+  --radius: 16px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Background decoration: soft glows + faded grid (matches homepage) */
+.project .bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 82% -8%, rgba(110, 231, 183, 0.10), transparent 70%),
+    radial-gradient(40% 40% at -5% 8%, rgba(52, 211, 153, 0.06), transparent 70%);
+}
+.project .bg-decor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(circle at 50% -5%, #000, transparent 65%);
+  mask-image: radial-gradient(circle at 50% -5%, #000, transparent 65%);
+  opacity: 0.13;
+}
+
+/* Glass sticky header */
+.project .site-header {
+  background: rgba(15, 18, 22, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.project .nav-links a { transition: color 0.15s ease; }
+
+/* Title: gradient treatment to echo the homepage hero */
+.project .project-page h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff, #b7c0cb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Inline content links pick up the accent
+   (the back link and the contact/download buttons are excluded,
+   since they live outside <p>/<li>) */
+.project .project-page p a,
+.project .project-page li a { color: var(--accent); }
+.project .project-page p a:hover,
+.project .project-page li a:hover { color: var(--accent-dim); }
+
+/* Callout + status banner: soft shadow for depth */
+.project .callout { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.project .status-banner { box-shadow: 0 10px 30px rgba(110, 231, 183, 0.06); }
+
+/* Dashboard screenshots + figures: soft shadow + gentle hover lift */
+.project .dashboard-shot img,
+.project .figure img {
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.40);
+  transition: transform 0.3s ease, border-color 0.2s ease;
+}
+.project .dashboard-shot:hover img,
+.project .figure:hover img {
+  transform: translateY(-3px) scale(1.01);
+  border-color: var(--accent-dim);
+}
+
+/* Download / read buttons: homepage-style hover lift */
+.project .contact-link {
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.project .contact-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.30);
+}
+
+/* Equation + table surfaces: subtle shadow */
+.project .equation,
+.project .table-wrap { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22); }
+
+/* ---------- Scroll reveal (same behavior/markup as homepage) ---------- */
+.project .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.project .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project .reveal { opacity: 1; transform: none; transition: none; }
+  .project .dashboard-shot:hover img,
+  .project .figure:hover img,
+  .project .contact-link:hover { transform: none; }
 }

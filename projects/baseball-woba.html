@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Does Humidity Affect Offensive Performance in MLB? — Logan Manuola</title>
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=3" />
 </head>
-<body>
+<body class="project">
+  <div class="bg-decor" aria-hidden="true"></div>
+
   <header class="site-header">
     <nav class="nav">
       <a href="../index.html" class="brand">Logan Manuola</a>
@@ -31,7 +36,7 @@
     <h1>Does Humidity Affect Offensive Performance in Major League Baseball?</h1>
     <p class="project-meta">Excel · Baseball analytics · OLS regression study</p>
 
-    <div class="contact-links">
+    <div class="contact-links reveal">
       <a class="contact-link" href="../assets/pdfs/ballpark-conditions-analysis.pdf"
          target="_blank" rel="noopener">
         <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -108,7 +113,7 @@
       robustness of the results. The general form of the regression equation is presented
       below:
     </p>
-    <p class="equation">
+    <p class="equation reveal">
       wOBA<sub>it</sub> = β<sub>0</sub> + β<sub>1</sub>&thinsp;Humidity<sub>it</sub>
       + γX<sub>it</sub> + ε<sub>it</sub>
     </p>
@@ -124,7 +129,7 @@
 
     <h2>Results</h2>
 
-    <figure class="figure">
+    <figure class="figure reveal">
       <img src="../assets/images/woba-figure1-scatter.png"
            alt="Scatterplot of average humidity percentage versus home wOBA for all 30 MLB teams, 2021–2024, showing a broad spread with no clear relationship" loading="lazy" />
       <figcaption>
@@ -136,7 +141,7 @@
     </figure>
 
     <h3>Table 1 — Descriptive Statistics of MLB Teams (2021–24)</h3>
-    <div class="table-wrap">
+    <div class="table-wrap reveal">
       <table class="data-table">
         <thead>
           <tr><th scope="col">Variable</th><th scope="col">Mean</th><th scope="col">Std. Deviation</th></tr>
@@ -157,7 +162,7 @@
     </div>
 
     <h3>Table 2 — Regression Results: Impact on wOBA</h3>
-    <div class="table-wrap">
+    <div class="table-wrap reveal">
       <table class="data-table">
         <thead>
           <tr>
@@ -210,7 +215,7 @@
     </p>
 
     <h3>Table 3 — Alternative Specifications: Impact on wOBA</h3>
-    <div class="table-wrap">
+    <div class="table-wrap reveal">
       <table class="data-table">
         <thead>
           <tr>
@@ -321,5 +326,7 @@
       </li>
     </ul>
   </main>
+
+  <script src="../script.js"></script>
 </body>
 </html>
